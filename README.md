@@ -28,8 +28,8 @@ Example competitor-analysis run (`126` daily observations) compared `TSLA` with 
 - `RIVN` and `LCID` were more volatile than `TSLA` (`std = 0.047868` and `0.052155`)
 - `F` showed the strongest left-tail / extreme-event behavior (`skew = -3.221326`, `kurtosis = 20.445767`)
 - Pairwise correlations with `TSLA` were moderate (`0.12` to `0.28`), while `GM`-`F` was the strongest pair (`0.65`)
-- 1-day lagged correlations with `TSLA` were weak (roughly `-0.07` to `0.05`), suggesting limited simple lead-lag signal
-- Rolling 30-day correlations varied materially over time, supporting the use of regime-aware modeling later in the project
+- 1-day lagged correlations with `TSLA` were in the range of approximately `-0.07` to `0.05`
+- Rolling 30-day correlations changed materially over time across peers
 
 ### Predictive Performance
 
@@ -43,7 +43,7 @@ Example competitor-analysis run (`126` daily observations) compared `TSLA` with 
 - XGBoost strategy PnL: `$102,941.55` vs buy-and-hold `$21,500.47`
 - XGBoost trade win rate: `57.25%` (notebook output)
 
-Note: These results come from the notebook's backtest assumptions and should not be treated as production trading performance.
+These values are generated from the notebook's backtest assumptions.
 
 ## Methodology Overview
 
@@ -169,13 +169,4 @@ Open `Final_Project.ipynb` in Jupyter or Google Colab and run cells in order.
 - Some notebook sections were built in Google Colab and may require path adjustments for local execution.
 - This repository intentionally avoids storing secrets; the FRED API key must be supplied via environment variable.
 - The competitor-analysis EDA section uses a rolling "last 6 months" download window in the notebook, so the exact dates/plots will vary depending on when the notebook is run.
-- The Tesla vs SP500 chart in the EDA section uses raw price/index levels (not normalized to a common base), which is useful for context but not ideal for relative-performance comparison.
-
-## Resume-Ready Project Framing
-
-This project demonstrates:
-
-- Time-series feature engineering across heterogeneous financial data sources
-- ML model comparison and hyperparameter tuning
-- Rolling-window backtesting and strategy evaluation
-- Dimensionality reduction and regime-based modeling techniques
+- The Tesla vs SP500 chart in the EDA section uses raw price/index levels (not normalized to a common base).
