@@ -75,6 +75,41 @@ Example charts generated in the notebook (shared outputs):
 - Tesla Bollinger Bands
 - SP500 + `SMA_20`, SP500 volatility, and Tesla vs SP500 macro-event overlays
 
+EDA and output screenshots (saved from notebook outputs):
+
+1. Summary statistics, skewness, and kurtosis output
+![Summary statistics, skewness, and kurtosis](assets/eda/01_summary_statistics_and_moments.png)
+
+2. Kernel density of daily returns
+![Kernel density of daily returns](assets/eda/02_kernel_density_daily_returns.png)
+
+3. Histogram and distribution fits
+![Histogram and distribution fits](assets/eda/03_histogram_and_distribution_fits.png)
+
+4. Correlation matrix heatmap
+![Correlation matrix heatmap](assets/eda/04_correlation_matrix_heatmap.png)
+
+5. 30-day rolling correlation between TSLA and competitors
+![30-day rolling correlation](assets/eda/05_rolling_correlation_30d.png)
+
+6. Lagged correlation output
+![Lagged correlation output](assets/eda/06_lagged_correlation_output.png)
+
+7. PCA/KMeans clustering of stocks based on returns
+![PCA KMeans clustering](assets/eda/07_pca_kmeans_clustering.png)
+
+8. Tesla Bollinger Bands
+![Tesla Bollinger Bands](assets/eda/08_tesla_bollinger_bands.png)
+
+9. SP500 and 20-day SMA with macro-event overlays
+![SP500 and 20-day SMA with event overlays](assets/eda/09_sp500_sma20_with_events.png)
+
+10. SP500 volatility with macro-event overlays
+![SP500 volatility with event overlays](assets/eda/10_sp500_volatility_with_events.png)
+
+11. Tesla vs SP500 (actual values) with macro-event overlays
+![Tesla vs SP500 actual values](assets/eda/11_tesla_vs_sp500_actual_values.png)
+
 ### 2. Feature Mart Creation
 
 The notebook merges:
@@ -114,6 +149,7 @@ Advanced modeling/backtesting section includes:
 ## Repository Structure
 
 - `Final_Project.ipynb` - main notebook containing EDA, feature engineering, modeling, and backtesting
+- `assets/eda/` - screenshots of notebook outputs and EDA charts used in the README
 - `requirements.txt` - Python dependencies used by the notebook
 - `.env.example` - example environment variable template (FRED API key)
 - `.gitignore` - common local/generated files to exclude from git
