@@ -20,6 +20,17 @@ The main analysis is implemented in the notebook:
 
 ## Key Results (from notebook runs)
 
+### EDA Highlights (competitor analysis example run)
+
+Example competitor-analysis run (`126` daily observations) compared `TSLA` with `RIVN`, `LCID`, `NIO`, `GM`, and `F` using Yahoo Finance data.
+
+- `TSLA` had the highest mean daily return in the peer set (`0.007889`) with high volatility (`std = 0.043872`)
+- `RIVN` and `LCID` were more volatile than `TSLA` (`std = 0.047868` and `0.052155`)
+- `F` showed the strongest left-tail / extreme-event behavior (`skew = -3.221326`, `kurtosis = 20.445767`)
+- Pairwise correlations with `TSLA` were moderate (`0.12` to `0.28`), while `GM`-`F` was the strongest pair (`0.65`)
+- 1-day lagged correlations with `TSLA` were weak (roughly `-0.07` to `0.05`), suggesting limited simple lead-lag signal
+- Rolling 30-day correlations varied materially over time, supporting the use of regime-aware modeling later in the project
+
 ### Predictive Performance
 
 - Best target transformation: `log`
@@ -52,6 +63,17 @@ Analyses included:
 - Lagged correlations
 - PCA + KMeans clustering
 - Bollinger Bands for TSLA
+
+Example charts generated in the notebook (shared outputs):
+
+- Daily-return summary statistics, skewness, and kurtosis tables
+- Kernel density overlays for peer returns
+- Histogram + normal / t-distribution fits
+- Correlation heatmap and 30-day rolling correlation plots
+- Lagged-correlation summary printout
+- PCA clustering scatter plot
+- Tesla Bollinger Bands
+- SP500 + `SMA_20`, SP500 volatility, and Tesla vs SP500 macro-event overlays
 
 ### 2. Feature Mart Creation
 
@@ -146,6 +168,8 @@ Open `Final_Project.ipynb` in Jupyter or Google Colab and run cells in order.
 - Backtest logic is educational/research-oriented and does not model transaction costs, slippage, taxes, or execution constraints.
 - Some notebook sections were built in Google Colab and may require path adjustments for local execution.
 - This repository intentionally avoids storing secrets; the FRED API key must be supplied via environment variable.
+- The competitor-analysis EDA section uses a rolling "last 6 months" download window in the notebook, so the exact dates/plots will vary depending on when the notebook is run.
+- The Tesla vs SP500 chart in the EDA section uses raw price/index levels (not normalized to a common base), which is useful for context but not ideal for relative-performance comparison.
 
 ## Resume-Ready Project Framing
 
@@ -155,4 +179,3 @@ This project demonstrates:
 - ML model comparison and hyperparameter tuning
 - Rolling-window backtesting and strategy evaluation
 - Dimensionality reduction and regime-based modeling techniques
-
